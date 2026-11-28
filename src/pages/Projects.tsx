@@ -101,7 +101,7 @@ const Projects = () => {
     {
       id: 4,
       name: "AI 客服系統",
-      description: "基於 OpenAI 的智能客服自動回復系統",
+      description: "基於 OpenAI 的智能客服自動回覆系統",
       status: "進行中",
       priority: "高",
       progress: 60,

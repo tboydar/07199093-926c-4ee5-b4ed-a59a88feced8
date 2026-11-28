@@ -1,73 +1,116 @@
-# Welcome to your Lovable project
+# FlowConnect
 
-## Project info
+FlowConnect 是一個採用繁體中文介面的 API 串接與工作流程自動化前端原型。專案使用 React、Vite、TypeScript、Tailwind CSS 與 shadcn-ui，提供工作流程、API 市集、討論區與專案管理等頁面，適合作為產品介面雛型或前端開發起點。
 
-**URL**: https://lovable.dev/projects/07199093-926c-4ee5-b4ed-a59a88feced8
+目前畫面中的工作流程、API、討論與專案資料都是前端內建的範例資料；此 repo 尚未包含後端 API、身分驗證或資料持久化機制。
 
-## How can I edit this code?
+## 功能亮點
 
-There are several ways of editing your application.
+- **首頁儀表板**：摘要統計、近期工作流程、最新討論與熱門 API。
+- **工作流程管理**：工作流程卡片、狀態標籤、觸發次數、節點數量、最後執行時間與搜尋介面。
+- **API 市集**：精選 API、完整列表、分類瀏覽、搜尋欄、使用者數、評分與價格標籤。
+- **討論區**：討論列表、熱門話題、待解答清單、分類瀏覽、標籤、投票數、瀏覽數與回覆數。
+- **專案管理**：專案狀態、優先級、進度條、任務統計、截止日期、團隊成員與星標專案。
+- **現代化 UI 基礎**：以 shadcn-ui / Radix UI、Tailwind CSS 與 lucide-react 圖示組成，並包含深色系頁面設計與響應式 grid 版面。
 
-**Use Lovable**
+## 技術棧
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/07199093-926c-4ee5-b4ed-a59a88feced8) and start prompting.
+- Vite 5
+- React 18
+- TypeScript
+- React Router 6
+- TanStack Query
+- Tailwind CSS
+- shadcn-ui / Radix UI
+- lucide-react
+- ESLint
 
-Changes made via Lovable will be committed automatically to this repo.
+## 環境需求
 
-**Use your preferred IDE**
+- Node.js 18 以上（Vite 5 需求）
+- npm
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+建議使用 [nvm](https://github.com/nvm-sh/nvm#installing-and-updating) 管理 Node.js 版本。
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## 安裝與本機執行
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# 複製 repo 並進入專案目錄
+git clone https://github.com/tboydar/07199093-926c-4ee5-b4ed-a59a88feced8.git
+cd 07199093-926c-4ee5-b4ed-a59a88feced8
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# 安裝相依套件（依 package-lock.json 鎖定版本）
+npm ci
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# 啟動開發伺服器
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+開發伺服器預設監聽 `http://localhost:8080`；若埠號被占用，Vite 可能會改用其他埠號並在終端機顯示實際網址。
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### 常用指令
 
-**Use GitHub Codespaces**
+| 指令 | 用途 |
+| --- | --- |
+| `npm run dev` | 啟動 Vite 開發伺服器 |
+| `npm run build` | 建立 production 版本到 `dist/` |
+| `npm run build:dev` | 以 development mode 建立版本 |
+| `npm run preview` | 本機預覽 production build |
+| `npm run lint` | 執行 ESLint 檢查 |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+目前 `package.json` 尚未定義測試指令。
 
-## What technologies are used for this project?
+## 專案結構
 
-This project is built with:
+```text
+.
+├── index.html                 # HTML 入口與社群分享 metadata
+├── public/                    # favicon、robots.txt 與靜態資產
+├── src/
+│   ├── main.tsx               # React 應用程式入口
+│   ├── App.tsx                # 全域 providers 與路由設定
+│   ├── index.css              # Tailwind 與設計系統 CSS variables
+│   ├── pages/                 # 首頁、工作流程、API 市集、討論區、專案管理、404
+│   ├── components/ui/         # shadcn-ui 元件庫
+│   ├── hooks/                 # use-mobile、use-toast hooks
+│   └── lib/                   # 共用工具（例如 cn class 合併工具）
+├── components.json            # shadcn-ui 設定與路徑 aliases
+├── tailwind.config.ts         # Tailwind 主題、色票與動畫設定
+├── vite.config.ts             # Vite、dev server 與 `@` alias 設定
+└── package.json               # npm scripts 與相依套件
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 設定說明
 
-## How can I deploy this project?
+- **不需要環境變數**：目前程式碼沒有讀取 `import.meta.env` 或 `process.env`，也未呼叫外部 API。
+- **開發伺服器**：`vite.config.ts` 將 host 設為 `::`、port 設為 `8080`。
+- **路徑 alias**：`vite.config.ts` 將 `@` 對應到 `./src`。
+- **shadcn-ui**：`components.json` 定義 Tailwind 設定位置、CSS 入口，以及 `@/components`、`@/lib`、`@/hooks` 等 aliases。
+- **Tailwind 主題**：`tailwind.config.ts` 使用 CSS variables 管理前景、背景、primary、secondary、sidebar 等設計 token。
 
-Simply open [Lovable](https://lovable.dev/projects/07199093-926c-4ee5-b4ed-a59a88feced8) and click on Share -> Publish.
+## 使用 Lovable 編輯與部署
 
-## Can I connect a custom domain to my Lovable project?
+這個專案可由 Lovable 產生並同步：
 
-Yes, you can!
+- 開啟 [Lovable Project](https://lovable.dev/projects/07199093-926c-4ee5-b4ed-a59a88feced8) 後，可以直接用 prompt 編輯；透過 Lovable 完成的變更會自動 commit 到此 repo。
+- 也可以在本地使用慣用的 IDE 編輯，push 後會反映到 Lovable。
+- 部署時可開啟 Lovable 專案並點選 **Share → Publish**。
+- 若要連接自訂網域，請到 **Project → Settings → Domains** 點選 **Connect Domain**；詳細步驟見 [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)。
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## 常見問題
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+### 為什麼畫面資料都是固定的？
+
+目前範例資料直接定義在各頁面元件中，例如 `src/pages/Workflows.tsx`、`src/pages/Apis.tsx`、`src/pages/Discussions.tsx` 與 `src/pages/Projects.tsx`。重新整理後不會保存新增或修改內容，因為尚未接後端或瀏覽器儲存機制。
+
+### 為什麼部分按鈕沒有實際操作？
+
+此 repo 目前是前端介面原型。多數「新增」、「編輯」、「刪除」、「開始使用」等按鈕尚未串接實際建立、修改或刪除資料的功能。
+
+### 可以改成其他 port 嗎？
+
+可以。調整 `vite.config.ts` 中 `server.port` 的數值即可；若要允許外部裝置存取，也請一併確認 `server.host` 設定是否符合需求。
+
+### 有自動化測試嗎？
+
+目前沒有測試 script 或測試檔。現階段可用的基本驗證方式是 `npm run lint` 與 `npm run build`。

@@ -61,7 +61,7 @@ const Workflows = () => {
     { 
       id: 5, 
       name: "備份自動化", 
-      description: "定期備份重要數據到雲端存儲",
+      description: "定期備份重要數據到雲端儲存",
       status: "運行中", 
       triggers: 67,
       lastRun: "1 小時前",

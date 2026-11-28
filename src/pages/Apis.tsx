@@ -30,8 +30,8 @@ const Apis = () => {
     { id: "productivity", name: "生產力工具", count: 67 },
     { id: "ecommerce", name: "電子商務", count: 32 },
     { id: "finance", name: "金融服務", count: 28 },
-    { id: "ai", name: "人工智能", count: 19 },
-    { id: "database", name: "數據庫", count: 43 }
+    { id: "ai", name: "人工智慧", count: 19 },
+    { id: "database", name: "資料庫", count: 43 }
   ];
 
   const apis = [

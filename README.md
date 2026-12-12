@@ -16,6 +16,19 @@ FlowConnect 是一個採用繁體中文介面的 API 串接與工作流程自動
 | `/discussions` | [討論區](src/pages/Discussions.tsx) |
 | `/projects` | [專案管理](src/pages/Projects.tsx) |
 
+## 用 Stripe 驗證搜尋和分類
+
+開啟 `/apis`，在預設的「精選 API」輸入 `sTrIpE`。先保留搜尋字串，依序切換分頁。
+
+| 操作 | 預期看到的結果 |
+| --- | --- |
+| 留在「精選 API」 | GitHub、Slack、Google Sheets 三張精選卡仍在 |
+| 切到「全部 API」 | 只剩 Stripe API |
+| 在「分類瀏覽」選「生產力工具」，再回「全部 API」 | 沒有符合兩個條件的項目 |
+| 清空搜尋框，保留分類 | GitHub API 和 Google Sheets API |
+
+[市集頁](src/pages/Apis.tsx)分別計算 `featuredApis` 和 `filteredApis`。後者會先把名稱、說明與查詢字串轉成小寫，因為 [`includes()` 會區分大小寫](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/includes)。分類卡上的 67 是示意數字，驗收時請以這八筆範例資料的篩選結果為準。
+
 ## 功能亮點
 
 - **首頁儀表板**：摘要統計、近期工作流程、最新討論與熱門 API。

@@ -4,6 +4,18 @@ FlowConnect 是一個採用繁體中文介面的 API 串接與工作流程自動
 
 目前畫面中的工作流程、API、討論與專案資料都是前端內建的範例資料；此 repo 尚未包含後端 API、身分驗證或資料持久化機制。
 
+## 介面導覽
+
+本機啟動後，可依下列路徑瀏覽介面。各頁資料直接定義在頁面元件中，完整路由見 [App.tsx](src/App.tsx)。
+
+| 路徑 | 頁面元件 |
+| --- | --- |
+| `/` | [儀表板](src/pages/Index.tsx) |
+| `/workflows` | [工作流程](src/pages/Workflows.tsx) |
+| `/apis` | [API 市集](src/pages/Apis.tsx) |
+| `/discussions` | [討論區](src/pages/Discussions.tsx) |
+| `/projects` | [專案管理](src/pages/Projects.tsx) |
+
 ## 功能亮點
 
 - **首頁儀表板**：摘要統計、近期工作流程、最新討論與熱門 API。
@@ -15,10 +27,10 @@ FlowConnect 是一個採用繁體中文介面的 API 串接與工作流程自動
 
 ## 技術棧
 
-- Vite 5
+- Vite 8
 - React 18
 - TypeScript
-- React Router 6
+- React Router 7
 - TanStack Query
 - Tailwind CSS
 - shadcn-ui / Radix UI
@@ -27,7 +39,7 @@ FlowConnect 是一個採用繁體中文介面的 API 串接與工作流程自動
 
 ## 環境需求
 
-- Node.js 18 以上（Vite 5 需求）
+- Node.js 22.12 以上（建議採用維護中的 LTS 版本）
 - npm
 
 建議使用 [nvm](https://github.com/nvm-sh/nvm#installing-and-updating) 管理 Node.js 版本。
@@ -43,10 +55,10 @@ cd 07199093-926c-4ee5-b4ed-a59a88feced8
 npm ci
 
 # 啟動開發伺服器
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
 
-開發伺服器預設監聽 `http://localhost:8080`；若埠號被占用，Vite 可能會改用其他埠號並在終端機顯示實際網址。
+上面的指令將開發伺服器限定在本機。先開啟 <http://127.0.0.1:8080/>。若連接埠已被占用，請以終端機顯示的網址為準。
 
 ### 常用指令
 
@@ -83,14 +95,14 @@ npm run dev
 ## 設定說明
 
 - **不需要環境變數**：目前程式碼沒有讀取 `import.meta.env` 或 `process.env`，也未呼叫外部 API。
-- **開發伺服器**：`vite.config.ts` 將 host 設為 `::`、port 設為 `8080`。
+- **開發伺服器**：`vite.config.ts` 將 host 設為 `127.0.0.1`、port 設為 `8080`。
 - **路徑 alias**：`vite.config.ts` 將 `@` 對應到 `./src`。
 - **shadcn-ui**：`components.json` 定義 Tailwind 設定位置、CSS 入口，以及 `@/components`、`@/lib`、`@/hooks` 等 aliases。
 - **Tailwind 主題**：`tailwind.config.ts` 使用 CSS variables 管理前景、背景、primary、secondary、sidebar 等設計 token。
 
 ## 使用 Lovable 編輯與部署
 
-這個專案可由 Lovable 產生並同步：
+原始專案由 Lovable 產生，以下操作需要對應專案權限。自行複製的版本可直接使用上面的本機開發流程。
 
 - 開啟 [Lovable Project](https://lovable.dev/projects/07199093-926c-4ee5-b4ed-a59a88feced8) 後，可以直接用 prompt 編輯；透過 Lovable 完成的變更會自動 commit 到此 repo。
 - 也可以在本地使用慣用的 IDE 編輯，push 後會反映到 Lovable。
